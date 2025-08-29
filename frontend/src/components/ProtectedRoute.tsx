@@ -1,7 +1,8 @@
 import { Navigate } from 'react-router-dom';
+import type { ReactElement } from 'react';
 import { useAuth } from '../context/AuthContext';
 
-export default function ProtectedRoute({ children, role }: { children: JSX.Element; role?: 'USER' | 'MERCHANT' }) {
+export default function ProtectedRoute({ children, role }: { children: ReactElement; role?: 'USER' | 'MERCHANT' }) {
   const { user } = useAuth();
   if (!user) return <Navigate to="/login" replace />;
   if (role && user.role !== role) return <Navigate to="/" replace />;
